@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luxtra x Suprême - Site Officiel</title>
+<style>
+  /* Font import */
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Pacifico&display=swap');
+
+  html, body {
+    margin:0; padding:0; height:100%;
+    overflow-x: hidden;
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(270deg, #2b1055, #7597de, #2b1055);
+    background-size: 600% 600%;
+    animation: bgGradient 30s ease infinite;
+    color: white;
+  }
+
+  @keyframes bgGradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  /* Container */
+  #container {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    padding: 20px 30px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 25px;
+    box-shadow: 0 0 40px 10px rgba(123, 104, 238,0.7);
+    min-height: 600px;
+  }
+
+  /* Titre animé */
+  h1 {
+    text-align: center;
+    font-family: 'Pacifico', cursive;
+    font-size: 3.7rem;
+    background: linear-gradient(45deg, #ff0080, #7928ca, #ff0080);
+    background-size: 300% 300%;
+    animation: textGradient 7s ease infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    user-select: none;
+    margin-bottom: 15px;
+    text-shadow: 0 0 12px #ff008080, 0 0 20px #7928ca80;
+  }
+
+  @keyframes textGradient {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  /* Nounours à droite */
+  #teddy {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 120px;
+    height: 120px;
+    background: url('https://i.postimg.cc/yxHSwCYk/teddy-bear.png') no-repeat center/contain;
+    animation: teddyBounce 3s ease-in-out infinite;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px pink);
+    z-index: 1000;
+  }
+
+  @keyframes teddyBounce {
+    0%, 100%{transform: translateY(0);}
+    50%{transform: translateY(-15px);}
+  }
+
+  /* Message de support */
+  #supportMessage {
+    margin-top: 15px;
+    padding: 15px;
+    background: #4B0082DD;
+    border-left: 5px solid #ff0080;
+    border-radius: 10px;
+    font-size: 1rem;
+    box-shadow: 0 0 20px pink;
+    transition: opacity 0.6s ease;
+  }
+  #supportMessage.hidden {
+    opacity: 0;
+    height: 0;
+    padding: 0 15px;
+    overflow: hidden;
+  }
+
+  /* Sections ban/unban */
+  .commands-section {
+    margin-top: 30px;
+  }
+  .commands-section h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    text-align: center;
+    text-shadow: 0 0 10px #ff00aa;
+  }
+  .buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 12px;
+    justify-items: center;
+  }
+  button {
+    background: linear-gradient(135deg, #7928ca, #ff0080);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    color: white;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    text-shadow: 0 0 6px #ff00aa;
+    cursor: pointer;
+    box-shadow: 0 0 14px #ff0080;
+    transition: background-position 0.3s ease;
+background-size: 200% 200%;
+  }
+  button:hover {
+    background-position: 100% 0;
+  }
+
+  /* Animation de pulse lors du clic */
+  button:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 30px #ff0080;
+  }
+
+  /* Form mot de passe */
+  #passwordContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  #passwordContainer > form {
+    background: rgba(0,0,0,0.7);
+    padding: 30px 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #ff0080;
+    text-align: center;
+  }
+
+  #passwordContainer input[type="password"] {
+    padding: 13px 18px;
+border-radius: 12px;
+    border: none;
+    font-size: 1.1rem;
+    margin-right: 12px;
+    width: 240px;
+    font-family: 'Orbitron', sans-serif;
+  }
+  #passwordContainer input[type="submit"] {
+    background: linear-gradient(135deg, #ff0080, #7928ca);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    color: white;
+    font-weight: 700;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff00aa;
+    transition: background-position 0.3s ease;
+    background-size: 200% 200%;
+  }
+  #passwordContainer input[type="submit"]:hover {
+    background-position: 100% 0;
+  }
+
+  #passwordError {
+    color: #ff3366;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  
+  /* Responsive */
+  @media(max-width:600px){
+    h1 {
+      font-size: 2.7rem;
+    }
+    #container {
+      margin: 15px;
+      padding: 15px;
+    }
+    #teddy {
+      width: 90px; height: 90px;
+      right: 10px; bottom: 10px;
+    }
+  }
+
+</style>
+</head>
+<body>
+  <div id="passwordContainer">
+    <form id="passwordForm" autocomplete="off">
+      <h2 style="font-family: 'Pacifico', cursive; margin-bottom: 15px; color: #ff0080;">👑 Veuillez entrer le mot de passe 👑</h2>
+      <input type="password" id="passwordInput" placeholder="Mot de passe" required autofocus />
+      <input type="submit" value="Valider" />
+      <div id="passwordError"></div>
+    </form>
+  </div>
+
+  <div id="container" style="display:none;">
+    <h1>Luxtra x Suprême</h1>
+
+    <!-- BAN Section -->
+    <section class="commands-section" id="banSection">
+      <h2>Ban Commands</h2>
+      <div class="buttons-grid" id="banButtons">
+        <!-- Buttons generated by JS -->
+      </div>
+      <div id="supportMessage" class="hidden"></div>
+    </section>
+
+    <!-- UNBAN Section -->
+    <section class="commands-section" id="unbanSection" style="margin-top:45px;">
+      <h2>Unban Commands</h2>
+      <div class="buttons-grid" id="unbanButtons">
+        <!-- Unban buttons generated by JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Nounours à droite -->
+  <div id="teddy" title="Ton nounours préféré 🧸"></div>
+
+<script>
+  // Mot de passe attendu
+  const correctPassword = "luxtraxsupreme";
+
+  // Elements
+  const passwordContainer = document.getElementById('passwordContainer');
+  const container = document.getElementById('container');
+  const passwordForm = document.getElementById('passwordForm');
+  const passwordInput = document.getElementById('passwordInput');
+  const passwordError = document.getElementById('passwordError');
+  const banButtonsDiv = document.getElementById('banButtons');
+  const unbanButtonsDiv = document.getElementById('unbanButtons');
+  const supportMessageDiv = document.getElementById('supportMessage');
+
+  // Données ban 1 à 10 avec raisons
+  const banList = [
+    { id: 1, reason: "Spam excessif sur le chat" },
+    { id: 2, reason: "Comportement inapproprié" },
+    { id: 3, reason: "Usage de langage offensant" },
+    { id: 4, reason: "Tentative de phishing" },
+    { id: 5, reason: "Violation des conditions d'utilisation" },
+    { id: 6, reason: "Partage de contenu interdit" },
+    { id: 7, reason: "Utilisation de bots non autorisés" },
+    { id: 8, reason: "Harassment ou intimidation" },
+    { id: 9, reason: "Usurpation d'identité" },
+    { id: 10, reason: "Activité frauduleuse détectée" }
+  ];
+
+  // Données unban 1 à 10
+  const
+unbanList = [...Array(10).keys()].map(i => i +1);
+
+  // Fonction pour créer boutons ban
+  function createBanButtons(){
+    banButtonsDiv.innerHTML = "";
+    banList.forEach(ban => {
+      const btn = document.createElement('button');
+      btn.textContent = Ban ${ban.id};
+      btn.title = ban.reason;
+      btn.addEventListener('click', () => onBanClick(ban));
+      banButtonsDiv.appendChild(btn);
+    });
+  }
+  // Fonction pour créer boutons unban
+  function createUnbanButtons(){
+    unbanButtonsDiv.innerHTML = "";
+    unbanList.forEach(n => {
+      const btn = document.createElement('button');
+      btn.textContent = Unban ${n};
+      btn.title = Demande de unban numéro ${n};
+      btn.addEventListener('click', () => onUnbanClick(n));
+      unbanButtonsDiv.appendChild(btn);
+    });
+  }
+
+  // Fonction clic ban
+  function onBanClick(ban) {
+    supportMessageDiv.classList.remove('hidden');
+    supportMessageDiv.innerHTML = 
+    <strong>Ban numéro ${ban.id} appliqué :</strong> <em>${ban.reason}</em><br/>
+    Pour toute contestation ou support, contacte directement notre support WhatsApp officiel.<br/><br/>
+    <a href="https://wa.me/0000000000?text=Demande%20de%20support%20pour%20ban%20numéro%20${ban.id}" target="_blank" 
+       style="color:#ff80bf; font-weight:700; text-decoration:underline;">
+       Support WhatsApp
+    </a><br/>
+    <p style="margin-top:10px; font-style:italic; font-size:0.9rem; color:#aaa;">
+      Merci de fournir toutes les preuves nécessaires pour une analyse rapide. Nous sommes là pour vous aider 24/7.
+    </p>
+    ;
+  }
+
+  // Fonction clic unban
+  function onUnbanClick(n) {
+    supportMessageDiv.classList.remove('hidden');
+    supportMessageDiv.innerHTML = 
+    <strong>Unban numéro ${n} demandé</strong><br/>
+    Pour accélérer ta demande de débanissement, contacte notre support WhatsApp.<br/><br/>
+    <a href="https://wa.me/0000000000?text=Demande%20de%20unban%20numéro%20${n}" target="_blank"
+       style="color:#80ffbf; font-weight:700; text-decoration:underline;">
+       Support WhatsApp
+    </a><br/>
+    <p style="margin-top:10px; font-style:italic; font-size:0.9rem; color:#aaa;">
+      Prépare tes explications et toute preuve de réhabilitation. Notre équipe évalue chaque cas avec sérieux.
+    </p>
+    ;
+  }
+
+  // Formulaire mot de passe
+  passwordForm.onsubmit = e => {
+    e.preventDefault();
+    if(passwordInput.value.trim() === correctPassword){
+      passwordError.textContent = "";
+      passwordContainer.style.display = "none";
+      container.style.display = "block";
+      createBanButtons();
+      createUnbanButtons();
+    } else {
+      passwordError.textContent = "Mot de passe incorrect. Essaie encore !";
+      passwordInput.value = "";
+      passwordInput.focus();
+    }
+  }
+</script>
+</body>
+</html>
